@@ -24,6 +24,57 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const copyToast = document.getElementById('copyToast');
+    let copyToastTimer = null;
+
+    const copyText = async (text) => {
+        try {
+            await navigator.clipboard.writeText(text);
+            return true;
+        } catch {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.left = '-9999px';
+            document.body.appendChild(area);
+            area.select();
+            let ok = false;
+            try {
+                ok = document.execCommand('copy');
+            } catch {
+                ok = false;
+            }
+            area.remove();
+            return ok;
+        }
+    };
+
+    const showCopyToast = () => {
+        if (!copyToast) return;
+        copyToast.textContent = leafT('contact.copied');
+        copyToast.classList.add('is-visible');
+        clearTimeout(copyToastTimer);
+        copyToastTimer = setTimeout(() => copyToast.classList.remove('is-visible'), 1600);
+    };
+
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+        button.addEventListener('click', async () => {
+            const value = button.getAttribute('data-copy')?.trim();
+            if (!value) return;
+            if (await copyText(value)) showCopyToast();
+        });
+    });
+
+    document.querySelectorAll('.offer-btn').forEach((button) => {
+        button.addEventListener('click', () => {
+            const title = button.closest('.offer-card')?.querySelector('h3')?.textContent?.trim();
+            const subject = document.getElementById('temat');
+            if (!title || !subject) return;
+            subject.value = title;
+        });
+    });
+
     const sections = document.querySelectorAll('header[id], section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
 
@@ -156,6 +207,28 @@ document.addEventListener('DOMContentLoaded', () => {
         activateTab('frontend');
     }
 
+    const stackToggle = document.getElementById('stackToggle');
+    const techShell = document.getElementById('techShell');
+    if (stackToggle && techShell) {
+        const phoneStack = window.matchMedia('(max-width: 767px)');
+        let stackTouched = false;
+
+        const setStackOpen = (open) => {
+            stackToggle.setAttribute('aria-expanded', String(open));
+            techShell.classList.toggle('is-collapsed', !open);
+        };
+
+        setStackOpen(!phoneStack.matches);
+        stackToggle.addEventListener('click', () => {
+            stackTouched = true;
+            setStackOpen(stackToggle.getAttribute('aria-expanded') !== 'true');
+        });
+        phoneStack.addEventListener('change', (event) => {
+            if (!event.matches) setStackOpen(true);
+            else if (!stackTouched) setStackOpen(false);
+        });
+    }
+
     const form = document.getElementById('contactForm');
     const formMessage = document.getElementById('formMessage');
     const submitBtn = form?.querySelector('button[type="submit"]') ?? null;
@@ -214,12 +287,15 @@ document.addEventListener('DOMContentLoaded', () => {
             setFormMessage(formMessage, 'text-zinc-300', leafT('form.msg.sending'));
 
             try {
-                const { error } = await window._supabaseClient.from('contact_messages').insert({
-                    name,
-                    email,
-                    subject: temat,
-                    message,
-                });
+                const { error } = await window._supabaseClient.from('contact_messages').insert(
+                    {
+                        name,
+                        email,
+                        subject: temat,
+                        message,
+                    },
+                    { returning: 'minimal' }
+                );
                 if (error) {
                     setFormMessage(formMessage, 'alert-danger', leafT('form.msg.fail'));
                 } else {

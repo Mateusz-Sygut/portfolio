@@ -11,15 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/app.css">
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-        }
-    }
-    </script>
+    <link rel="stylesheet" href="css/app.css?v=17">
 </head>
 <body class="bg-base text-zinc-100 font-sans antialiased">
 
@@ -34,6 +26,7 @@
                     <a href="#home" class="nav-link" data-i18n="nav.home"></a>
                     <a href="#o-mnie" class="nav-link" data-i18n="nav.about"></a>
                     <a href="#stack" class="nav-link" data-i18n="nav.stack">Stack</a>
+                    <a href="#oferta" class="nav-link" data-i18n="nav.offer"></a>
                     <a href="#projekty" class="nav-link" data-i18n="nav.projects"></a>
                 </div>
                 <div class="nav-actions">
@@ -45,15 +38,16 @@
                         </div>
                     </div>
                     <a href="#kontakt" class="nav-cta nav-link hidden md:inline-flex" data-i18n="nav.contact"></a>
-                    <button type="button" id="navToggle" class="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white" data-i18n-aria="nav.menuAria">
+                    <button type="button" id="navToggle" class="nav-toggle p-2 rounded-lg text-zinc-300 hover:text-white" data-i18n-aria="nav.menuAria">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
                 </div>
             </div>
-            <div id="navMenuMobile" class="nav-mobile hidden md:hidden">
+            <div id="navMenuMobile" class="nav-mobile hidden">
                 <a href="#home" class="nav-link" data-i18n="nav.home"></a>
                 <a href="#o-mnie" class="nav-link" data-i18n="nav.about"></a>
                 <a href="#stack" class="nav-link" data-i18n="nav.stack">Stack</a>
+                <a href="#oferta" class="nav-link" data-i18n="nav.offer"></a>
                 <a href="#projekty" class="nav-link" data-i18n="nav.projects"></a>
                 <a href="#kontakt" class="nav-cta nav-link" data-i18n="nav.contact"></a>
                 <div class="pt-2 flex justify-center" role="group" data-i18n-aria="nav.langGroup">
@@ -66,31 +60,38 @@
             </div>
         </nav>
 
-        <div id="heroParallax" class="hero-copy">
-            <h1 class="hero-title" data-i18n="hero.h1"></h1>
-            <p class="hero-lead" data-i18n-html="hero.p"></p>
-        </div>
-
-        <div class="hero-stage" aria-hidden="true">
-            <p class="hero-chip hero-chip-left">
-                <span data-i18n="hero.chip1k">Frontend</span>
-                <strong data-i18n="hero.chip1v">TypeScript · React</strong>
-            </p>
-            <p class="hero-chip hero-chip-right">
-                <span data-i18n="hero.chip2k">Mobile</span>
-                <strong data-i18n="hero.chip2v">React Native · Expo</strong>
-            </p>
-            <div class="hero-visual"></div>
+        <div class="hero-frame">
+            <div id="heroParallax" class="hero-copy">
+                <p class="hero-badge" data-i18n="hero.badge"></p>
+                <h1 class="hero-title" data-i18n="hero.h1"></h1>
+                <p class="hero-lead" data-i18n-html="hero.p"></p>
+                <div class="hero-actions">
+                    <a href="#kontakt" class="talk-cta" data-i18n="hero.cta"></a>
+                    <a href="#oferta" class="hero-ghost" data-i18n="hero.secondary"></a>
+                </div>
+            </div>
+            <svg class="hero-horizon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 16C190 16 270 70 600 70C930 70 1010 16 1200 16"></path>
+                <path d="M0 34C210 34 290 82 600 82C910 82 990 34 1200 34"></path>
+            </svg>
+            <div class="hero-stage">
+                <ul class="hero-cards">
+                    <li class="hero-card">
+                        <p class="hero-card-title" data-i18n="hero.card1.title"></p>
+                        <p class="hero-card-text" data-i18n="hero.card1.text"></p>
+                    </li>
+                    <li class="hero-card">
+                        <p class="hero-card-title" data-i18n="hero.card2.title"></p>
+                        <p class="hero-card-text" data-i18n="hero.card2.text"></p>
+                    </li>
+                    <li class="hero-card">
+                        <p class="hero-card-title" data-i18n="hero.card3.title"></p>
+                        <p class="hero-card-text" data-i18n="hero.card3.text"></p>
+                    </li>
+                </ul>
+            </div>
         </div>
     </header>
-
-    <section id="o-mnie" class="site-section ">
-        <div class="site-wrap section-intro">
-            <h2 class="section-title" data-i18n="about.h2"></h2>
-            <p data-i18n="about.p1"></p>
-            <p data-i18n="about.p2"></p>
-        </div>
-    </section>
 
     <section id="stack" class="site-section ">
         <div class="site-wrap">
@@ -99,7 +100,12 @@
                 <p data-i18n="stack.p">Narzędzia i technologie, z którymi pracuję na co dzień – od frontendu i mobilki po backend, narzędzia i współpracę w zespole.</p>
             </div>
 
-            <div class="tech-shell">
+            <button type="button" class="stack-toggle" id="stackToggle" aria-expanded="false" aria-controls="techShell">
+                <span class="stack-toggle-show" data-i18n="stack.show">Pokaż stack</span>
+                <span class="stack-toggle-hide" data-i18n="stack.hide">Zwiń stack</span>
+            </button>
+
+            <div class="tech-shell is-collapsed" id="techShell">
                 <div class="tech-shell-inner">
                     <div class="tech-tabs mb-6" role="tablist" data-i18n-aria="stack.tabsAria" aria-label="Kategorie technologii">
                         <button type="button" class="tech-tab" role="tab" id="techTabFrontend" aria-controls="techPanelFrontend" aria-selected="true" data-tech-tab="frontend" data-i18n="stack.tab.frontend">Frontend</button>
@@ -326,7 +332,8 @@
                 <article class="group rounded-2xl bg-card/90 backdrop-blur-sm border border-zinc-700/50 p-6 sm:p-8 hover:border-zinc-600 transition-colors">
                     <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-accent transition-colors" data-i18n="projects.cardTitle"></h3>
                     <p class="text-zinc-400 leading-relaxed mb-4" data-i18n="projects.cardP1"></p>
-                    <p class="text-zinc-500 text-sm mb-6" data-i18n="projects.cardP2"></p>
+                    <p class="text-zinc-500 text-sm mb-3" data-i18n="projects.cardP2"></p>
+                    <p class="text-zinc-500 text-sm mb-6" data-i18n="projects.note"></p>
                     <a href="https://github.com/mateusz-sygut/benchy" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white font-medium hover:bg-accent-hover transition-colors">
                         <span data-i18n="projects.github"></span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
@@ -336,32 +343,117 @@
         </div>
     </section>
 
-    <section id="kontakt" class="site-section ">
-        <div class="site-wrap max-w-2xl">
-            <div class="section-intro mb-10">
-                <h2 class="section-title" data-i18n="contact.h2"></h2>
+    <section id="oferta" class="site-section">
+        <div class="site-wrap">
+            <div class="section-intro">
+                <h2 class="section-title" data-i18n="offer.h2"></h2>
+                <p data-i18n="offer.p"></p>
             </div>
-            <div
-                id="contactDevicesHost"
-                class="contact-devices-host mb-6"
-                data-contact-email="mateuszsygut8@gmail.com"
-                data-contact-phone="+48 692 486 005"
-                data-i18n-aria="contact.devicesAria"
-            ></div>
-            <form id="contactForm" class="space-y-5">
+            <div class="offer-grid">
+                <article class="offer-card">
+                    <h3 data-i18n="offer.a.title"></h3>
+                    <p class="offer-lead" data-i18n="offer.a.body"></p>
+                    <p class="offer-price"><span data-i18n="offer.a.price"></span><small data-i18n="offer.a.unit"></small></p>
+                    <p class="offer-includes" data-i18n="offer.includes"></p>
+                    <ul class="offer-list">
+                        <li data-i18n="offer.a.f1"></li>
+                        <li data-i18n="offer.a.f2"></li>
+                        <li data-i18n="offer.a.f3"></li>
+                        <li data-i18n="offer.a.f4"></li>
+                    </ul>
+                    <a href="#kontakt" class="offer-btn" data-i18n="offer.cta"></a>
+                </article>
+                <article class="offer-card offer-card-featured">
+                    <h3 data-i18n="offer.b.title"></h3>
+                    <p class="offer-lead" data-i18n="offer.b.body"></p>
+                    <p class="offer-price"><span data-i18n="offer.b.price"></span><small data-i18n="offer.b.unit"></small></p>
+                    <p class="offer-includes" data-i18n="offer.includes"></p>
+                    <ul class="offer-list">
+                        <li data-i18n="offer.b.f1"></li>
+                        <li data-i18n="offer.b.f2"></li>
+                        <li data-i18n="offer.b.f3"></li>
+                        <li data-i18n="offer.b.f4"></li>
+                        <li data-i18n="offer.b.f5"></li>
+                    </ul>
+                    <a href="#kontakt" class="offer-btn" data-i18n="offer.cta"></a>
+                </article>
+                <article class="offer-card">
+                    <h3 data-i18n="offer.c.title"></h3>
+                    <p class="offer-lead" data-i18n="offer.c.body"></p>
+                    <p class="offer-price"><span data-i18n="offer.c.price"></span><small data-i18n="offer.c.unit"></small></p>
+                    <p class="offer-includes" data-i18n="offer.includes"></p>
+                    <ul class="offer-list">
+                        <li data-i18n="offer.c.f1"></li>
+                        <li data-i18n="offer.c.f2"></li>
+                        <li data-i18n="offer.c.f3"></li>
+                        <li data-i18n="offer.c.f4"></li>
+                    </ul>
+                    <a href="#kontakt" class="offer-btn" data-i18n="offer.cta"></a>
+                </article>
+            </div>
+            <p class="offer-note" data-i18n="offer.mobile"></p>
+        </div>
+    </section>
+
+    <section id="kontakt" class="site-section">
+        <div class="site-wrap">
+            <div class="section-intro">
+                <h2 class="section-title" data-i18n="contact.h2"></h2>
+                <p data-i18n="contact.lead"></p>
+            </div>
+            <div class="contact-board">
+            <div class="contact-people">
+                <article class="contact-person">
+                    <p class="contact-person-role" data-i18n="about.szymon.role"></p>
+                    <h3 class="contact-person-name">Szymon Nowak</h3>
+                    <button type="button" class="contact-row" data-copy="szymonleafwebs@gmail.com" data-i18n-aria="contact.copySzymonMail">
+                        <span class="contact-card-icon contact-card-icon-mail" aria-hidden="true"></span>
+                        <span class="contact-card-text">
+                            <span class="contact-card-k" data-i18n="contact.mailK"></span>
+                            <span class="contact-card-v">szymonleafwebs<wbr>@gmail.com</span>
+                        </span>
+                    </button>
+                    <button type="button" class="contact-row" data-copy="+48 500 129 616" data-i18n-aria="contact.copySzymonPhone">
+                        <span class="contact-card-icon contact-card-icon-phone" aria-hidden="true"></span>
+                        <span class="contact-card-text">
+                            <span class="contact-card-k" data-i18n="contact.phoneK"></span>
+                            <span class="contact-card-v">+48 500 129 616</span>
+                        </span>
+                    </button>
+                </article>
+                <article class="contact-person">
+                    <p class="contact-person-role" data-i18n="about.mateusz.role"></p>
+                    <h3 class="contact-person-name">Mateusz Sygut</h3>
+                    <button type="button" class="contact-row" data-copy="mateuszleafwebs@gmail.com" data-i18n-aria="contact.copyMateuszMail">
+                        <span class="contact-card-icon contact-card-icon-mail" aria-hidden="true"></span>
+                        <span class="contact-card-text">
+                            <span class="contact-card-k" data-i18n="contact.mailK"></span>
+                            <span class="contact-card-v">mateuszleafwebs<wbr>@gmail.com</span>
+                        </span>
+                    </button>
+                    <button type="button" class="contact-row" data-copy="+48 692 486 005" data-i18n-aria="contact.copyMateuszPhone">
+                        <span class="contact-card-icon contact-card-icon-phone" aria-hidden="true"></span>
+                        <span class="contact-card-text">
+                            <span class="contact-card-k" data-i18n="contact.phoneK"></span>
+                            <span class="contact-card-v">+48 692 486 005</span>
+                        </span>
+                    </button>
+                </article>
+            </div>
+            <form id="contactForm" class="contact-form space-y-5">
                 <div class="grid gap-5 sm:grid-cols-2">
                     <div>
                         <label for="name" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.nameLabel"></label>
-                        <input type="text" id="name" name="name" placeholder="" data-i18n-placeholder="contact.namePh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                        <input type="text" id="name" name="name" maxlength="120" placeholder="" data-i18n-placeholder="contact.namePh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
                     </div>
                     <div>
                         <label for="email" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.emailLabel"></label>
-                        <input type="email" id="email" name="email" placeholder="" data-i18n-placeholder="contact.emailPh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                        <input type="email" id="email" name="email" maxlength="200" placeholder="" data-i18n-placeholder="contact.emailPh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
                     </div>
                 </div>
                 <div>
                     <label for="temat" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.subjectLabel"></label>
-                    <input type="text" id="temat" name="temat" placeholder="" data-i18n-placeholder="contact.subjectPh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                    <input type="text" id="temat" name="temat" maxlength="160" placeholder="" data-i18n-placeholder="contact.subjectPh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
                 </div>
                 <div>
                     <label for="tresc" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.bodyLabel"></label>
@@ -372,6 +464,28 @@
                 <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent text-white font-semibold hover:bg-accent-hover transition-colors" data-i18n="contact.submit"></button>
                 <p class="contact-privacy" data-i18n="contact.privacy"></p>
             </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="o-mnie" class="site-section">
+        <div class="site-wrap">
+            <div class="section-intro">
+                <h2 class="section-title" data-i18n="about.h2"></h2>
+                <p data-i18n="about.p1"></p>
+            </div>
+            <div class="team-grid">
+                <article class="team-card">
+                    <span class="team-avatar" aria-hidden="true"></span>
+                    <p class="team-role" data-i18n="about.mateusz.role"></p>
+                    <h3 class="team-name">Mateusz<span>Sygut</span></h3>
+                </article>
+                <article class="team-card">
+                    <span class="team-avatar" aria-hidden="true"></span>
+                    <p class="team-role" data-i18n="about.szymon.role"></p>
+                    <h3 class="team-name">Szymon<span>Nowak</span></h3>
+                </article>
+            </div>
         </div>
     </section>
 
@@ -385,8 +499,9 @@
         window.SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhxZW5qdWV3cXNsbmt2Z3J5aGNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM2OTIwOTQsImV4cCI6MjA4OTI2ODA5NH0.8yDm_uoHT0A2t4HAHywkt5ZUPiNIJyBT4aj6NaWVOj8';
     </script>
 
-    <script src="js/locale.js"></script>
-    <script src="js/app.js"></script>
-    <script type="module" src="js/3d-contact.js"></script>
+    <p id="copyToast" class="copy-toast" role="status" aria-live="polite"></p>
+
+    <script src="js/locale.js?v=12"></script>
+    <script src="js/app.js?v=5"></script>
 </body>
 </html>

@@ -55,17 +55,7 @@ Laptop w sekcji kontaktu ładuje się jako moduł ES, więc podgląd przez serwe
 
 W `index.html` ustaw `window.SUPABASE_URL` i `window.SUPABASE_ANON_KEY`.
 
-Tabela `contact_messages` ma kolumny `name`, `email`, `subject` i `message`. Włącz RLS. Rola `anon` może tylko dodawać wiersze. Klucz `service_role` zostaje poza stroną.
-
-```sql
-alter table public.contact_messages enable row level security;
-
-create policy "anon insert only"
-on public.contact_messages
-for insert
-to anon
-with check (true);
-```
+Tabela `contact_messages` ma kolumny `name`, `email`, `subject` i `message`. Klucz w stronie służy tylko do wysłania wiadomości. Odczyt odcina skrypt `supabase/contact_messages.sql`: wklej go raz w SQL Editor. Klucz `service_role` zostaje poza stroną. Wiadomości czytacie w panelu Supabase.
 
 ## Struktura
 
