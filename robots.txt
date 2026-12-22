@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mateusz-sygut.github.io/portfolio/sitemap.xml

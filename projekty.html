@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projekty · Leaf Webs</title>
+    <meta name="description" content="ŁawAppka to aplikacja mobilna do odkrywania, dodawania i oceniania ławek w okolicy. Mapa, miejsca i dzielenie się spostrzeżeniami.">
+    <link rel="canonical" href="https://mateusz-sygut.github.io/portfolio/projekty.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:site_name" content="Leaf Webs">
+    <meta property="og:title" content="Projekty · Leaf Webs">
+    <meta property="og:description" content="ŁawAppka to aplikacja mobilna do odkrywania, dodawania i oceniania ławek w okolicy. Mapa, miejsca i dzielenie się spostrzeżeniami.">
+    <meta property="og:url" content="https://mateusz-sygut.github.io/portfolio/projekty.html">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/theme.js?v=2"></script>
+    <script>tailwind.config = window.TAILWIND_CONFIG;</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css?v=27">
+</head>
+<body class="bg-base text-zinc-100 font-sans antialiased" data-page="projects">
+
+    <nav class="site-nav">
+        <div class="site-nav-inner">
+            <a href="index.html" class="brand">
+                <span class="nav-leaf" aria-hidden="true"></span>
+                <span>Leaf Webs</span>
+            </a>
+            <div id="navMenu" class="nav-links">
+                <a href="index.html" class="nav-link" data-i18n="nav.home">Start</a>
+                <a href="index.html#stack" class="nav-link" data-i18n="nav.stack">Stack</a>
+                <a href="index.html#oferta" class="nav-link" data-i18n="nav.offer">Oferta</a>
+                <a href="index.html#o-mnie" class="nav-link" data-i18n="nav.about">O nas</a>
+                <a href="projekty.html" class="nav-link" data-i18n="nav.projects">Projekty</a>
+            </div>
+            <div class="nav-actions">
+                <div class="hidden md:flex items-center" role="group" aria-label="Język strony" data-i18n-aria="nav.langGroup">
+                    <div id="langSwitch" data-lang="pl" class="lang-switch relative inline-flex rounded-lg border border-zinc-700/80 bg-black/30 p-0.5">
+                        <span class="lang-switch-pill pointer-events-none absolute rounded-md" aria-hidden="true"></span>
+                        <button type="button" id="langPl" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out">PL</button>
+                        <button type="button" id="langEn" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out">EN</button>
+                    </div>
+                </div>
+                <a href="index.html#kontakt" class="nav-cta nav-link hidden md:inline-flex" data-i18n="nav.contact">Zamów stronę</a>
+                <button type="button" id="navToggle" class="nav-toggle p-2 rounded-lg text-zinc-300 hover:text-white" aria-label="Menu nawigacji" data-i18n-aria="nav.menuAria">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <div id="navMenuMobile" class="nav-mobile hidden">
+            <a href="index.html" class="nav-link" data-i18n="nav.home">Start</a>
+            <a href="index.html#stack" class="nav-link" data-i18n="nav.stack">Stack</a>
+            <a href="index.html#oferta" class="nav-link" data-i18n="nav.offer">Oferta</a>
+            <a href="index.html#o-mnie" class="nav-link" data-i18n="nav.about">O nas</a>
+            <a href="projekty.html" class="nav-link" data-i18n="nav.projects">Projekty</a>
+            <a href="index.html#kontakt" class="nav-cta nav-link" data-i18n="nav.contact">Zamów stronę</a>
+            <div class="pt-2 flex justify-center" role="group" aria-label="Język strony" data-i18n-aria="nav.langGroup">
+                <div id="langSwitchMobile" data-lang="pl" class="lang-switch relative inline-flex rounded-lg border border-zinc-700/80 bg-black/30 p-0.5">
+                    <span class="lang-switch-pill pointer-events-none absolute rounded-md" aria-hidden="true"></span>
+                    <button type="button" id="langPlMobile" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out">PL</button>
+                    <button type="button" id="langEnMobile" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out">EN</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="projekty" class="site-section projects-page portfolio-with-bench relative">
+            <div class="portfolio-bench-bg" aria-hidden="true"></div>
+            <div class="relative z-10 site-wrap">
+                <div class="section-intro mb-10">
+                    <h1 class="section-title" data-i18n="projects.h2">ŁawAppka</h1>
+                </div>
+                <div class="grid gap-6">
+                    <article class="group rounded-2xl bg-card/90 backdrop-blur-sm border border-zinc-700/50 p-6 sm:p-8 hover:border-zinc-600 transition-colors">
+                        <h2 class="text-2xl font-semibold text-white mb-3 group-hover:text-accent transition-colors" data-i18n="projects.cardTitle">ŁawAppka – ławki na mapie</h2>
+                        <p class="text-zinc-400 leading-relaxed mb-4" data-i18n="projects.cardP1">Aplikacja mobilna stworzona po to, by odkrywać, dodawać i oceniać ławki w okolicy. Zawiera mapę, która umożliwia kolekcjonowanie interesujących miejsc i dzielenie się swoimi spostrzeżeniami z innymi użytkownikami.</p>
+                        <a href="https://github.com/mateusz-sygut/benchy" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-on-accent font-medium hover:bg-accent-hover transition-colors">
+                            <span data-i18n="projects.github">Zobacz na GitHub</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-wrap footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand brand-sm">
+                    <span class="nav-leaf" aria-hidden="true"></span>
+                    <span>Leaf Webs</span>
+                </a>
+                <p data-i18n="footer.blurb">Strony dla warsztatu, gabinetu, fryzjera i baru. Gotowe do 2 tygodni.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-heading" data-i18n="footer.services">Usługi</p>
+                <a href="index.html#oferta" data-i18n="offer.a.title">Wizytówka</a>
+                <a href="index.html#oferta" data-i18n="offer.b.title">Strona firmowa</a>
+                <a href="index.html#oferta" data-i18n="offer.c.title">Opieka</a>
+                <a href="index.html#oferta" data-i18n="footer.app">Aplikacja na telefon</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-heading" data-i18n="footer.contact">Kontakt</p>
+                <p class="footer-person">Szymon Nowak</p>
+                <button type="button" class="footer-copy" data-copy="szymonleafwebs@gmail.com" aria-label="Skopiuj email Szymona" data-i18n-aria="contact.copySzymonMail">szymonleafwebs@gmail.com</button>
+                <button type="button" class="footer-copy" data-copy="+48 500 129 616" aria-label="Skopiuj telefon Szymona" data-i18n-aria="contact.copySzymonPhone">+48 500 129 616</button>
+                <p class="footer-person">Mateusz Sygut</p>
+                <button type="button" class="footer-copy" data-copy="mateuszleafwebs@gmail.com" aria-label="Skopiuj email Mateusza" data-i18n-aria="contact.copyMateuszMail">mateuszleafwebs@gmail.com</button>
+                <button type="button" class="footer-copy" data-copy="+48 692 486 005" aria-label="Skopiuj telefon Mateusza" data-i18n-aria="contact.copyMateuszPhone">+48 692 486 005</button>
+            </div>
+            <div class="footer-col">
+                <p class="footer-heading" data-i18n="footer.links">Przydatne linki</p>
+                <a href="index.html#uslugi" data-i18n="footer.servicesAbout">Czym się zajmujemy</a>
+                <a href="index.html#oferta" data-i18n="nav.offer">Oferta</a>
+                <a href="index.html#dlaczego" data-i18n="footer.why">Dlaczego warto</a>
+                <a href="projekty.html" data-i18n="nav.projects">Projekty</a>
+                <a href="index.html#kontakt" data-i18n="footer.contact">Kontakt</a>
+                <a href="polityka-prywatnosci.html" data-i18n="footer.privacy">Polityka prywatności</a>
+                <a href="cookies.html" data-i18n="footer.cookies">Pliki cookie</a>
+            </div>
+        </div>
+        <div class="site-wrap footer-bottom">
+            <span>© <script>document.write(new Date().getFullYear());</script> Leaf Webs</span>
+            <span data-i18n="footer.rights">Wszelkie prawa zastrzeżone</span>
+        </div>
+    </footer>
+
+    <p id="copyToast" class="copy-toast" role="status" aria-live="polite"></p>
+
+    <script src="js/locale.js?v=19"></script>
+    <script src="js/app.js?v=16"></script>
+</body>
+</html>

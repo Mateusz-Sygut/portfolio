@@ -3,15 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mateusz Sygut · Leaf Webs</title>
+    <title>Leaf Webs · strony dla lokalnych firm</title>
+    <meta name="description" content="Leaf Webs robi strony internetowe dla warsztatu, gabinetu, fryzjera i baru. Gotowe do 2 tygodni. Pierwsza konsultacja jest bezpłatna.">
+    <link rel="canonical" href="https://mateusz-sygut.github.io/portfolio/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:site_name" content="Leaf Webs">
+    <meta property="og:title" content="Leaf Webs · strony dla lokalnych firm">
+    <meta property="og:description" content="Leaf Webs robi strony internetowe dla warsztatu, gabinetu, fryzjera i baru. Gotowe do 2 tygodni. Pierwsza konsultacja jest bezpłatna.">
+    <meta property="og:url" content="https://mateusz-sygut.github.io/portfolio/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Leaf Webs · strony dla lokalnych firm">
+    <meta name="twitter:description" content="Leaf Webs robi strony internetowe dla warsztatu, gabinetu, fryzjera i baru. Gotowe do 2 tygodni. Pierwsza konsultacja jest bezpłatna.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Leaf Webs",
+        "url": "https://mateusz-sygut.github.io/portfolio/",
+        "description": "Leaf Webs robi strony internetowe dla warsztatu, gabinetu, fryzjera i baru. Gotowe do 2 tygodni. Pierwsza konsultacja jest bezpłatna.",
+        "areaServed": "PL",
+        "availableLanguage": ["pl", "en"],
+        "email": "szymonleafwebs@gmail.com",
+        "telephone": "+48500129616",
+        "founder": [
+            {
+                "@type": "Person",
+                "name": "Szymon Nowak",
+                "email": "szymonleafwebs@gmail.com",
+                "telephone": "+48500129616",
+                "jobTitle": "Kontakt i treść"
+            },
+            {
+                "@type": "Person",
+                "name": "Mateusz Sygut",
+                "email": "mateuszleafwebs@gmail.com",
+                "telephone": "+48692486005",
+                "jobTitle": "Projekt i budowa"
+            }
+        ],
+        "makesOffer": [
+            {
+                "@type": "Offer",
+                "name": "Wizytówka",
+                "price": "2199",
+                "priceCurrency": "PLN",
+                "description": "Krótka strona dla lokalu, który chce być łatwy do znalezienia."
+            },
+            {
+                "@type": "Offer",
+                "name": "Strona firmowa",
+                "price": "4499",
+                "priceCurrency": "PLN",
+                "description": "Więcej miejsca na ofertę, ludzi i treści, które sam poprawisz."
+            },
+            {
+                "@type": "Offer",
+                "name": "Opieka",
+                "price": "199",
+                "priceCurrency": "PLN",
+                "description": "Po odbiorze strony, żeby została aktualna."
+            }
+        ]
+    }
+    </script>
+    <script>document.documentElement.classList.add('js');</script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="js/theme.js"></script>
+    <script src="js/theme.js?v=2"></script>
     <script>tailwind.config = window.TAILWIND_CONFIG;</script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/app.css?v=17">
+    <link rel="stylesheet" href="css/app.css?v=27">
 </head>
 <body class="bg-base text-zinc-100 font-sans antialiased">
 
@@ -23,38 +87,38 @@
                     <span>Leaf Webs</span>
                 </a>
                 <div id="navMenu" class="nav-links">
-                    <a href="#home" class="nav-link" data-i18n="nav.home"></a>
-                    <a href="#o-mnie" class="nav-link" data-i18n="nav.about"></a>
+                    <a href="#home" class="nav-link" data-i18n="nav.home">Start</a>
                     <a href="#stack" class="nav-link" data-i18n="nav.stack">Stack</a>
-                    <a href="#oferta" class="nav-link" data-i18n="nav.offer"></a>
-                    <a href="#projekty" class="nav-link" data-i18n="nav.projects"></a>
+                    <a href="#oferta" class="nav-link" data-i18n="nav.offer">Oferta</a>
+                    <a href="#o-mnie" class="nav-link" data-i18n="nav.about">O nas</a>
+                    <a href="projekty.html" class="nav-link" data-i18n="nav.projects">Projekty</a>
                 </div>
                 <div class="nav-actions">
-                    <div class="hidden md:flex items-center" role="group" data-i18n-aria="nav.langGroup">
+                    <div class="hidden md:flex items-center" role="group" aria-label="Język strony" data-i18n-aria="nav.langGroup">
                         <div id="langSwitch" data-lang="pl" class="lang-switch relative inline-flex rounded-lg border border-zinc-700/80 bg-black/30 p-0.5">
                             <span class="lang-switch-pill pointer-events-none absolute rounded-md" aria-hidden="true"></span>
-                            <button type="button" id="langPl" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out text-white">PL</button>
-                            <button type="button" id="langEn" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out text-zinc-400">EN</button>
+                            <button type="button" id="langPl" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out">PL</button>
+                            <button type="button" id="langEn" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out">EN</button>
                         </div>
                     </div>
-                    <a href="#kontakt" class="nav-cta nav-link hidden md:inline-flex" data-i18n="nav.contact"></a>
-                    <button type="button" id="navToggle" class="nav-toggle p-2 rounded-lg text-zinc-300 hover:text-white" data-i18n-aria="nav.menuAria">
+                    <a href="#kontakt" class="nav-cta nav-link hidden md:inline-flex" data-i18n="nav.contact">Zamów stronę</a>
+                    <button type="button" id="navToggle" class="nav-toggle p-2 rounded-lg text-zinc-300 hover:text-white" aria-label="Menu nawigacji" data-i18n-aria="nav.menuAria">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
                 </div>
             </div>
             <div id="navMenuMobile" class="nav-mobile hidden">
-                <a href="#home" class="nav-link" data-i18n="nav.home"></a>
-                <a href="#o-mnie" class="nav-link" data-i18n="nav.about"></a>
+                <a href="#home" class="nav-link" data-i18n="nav.home">Start</a>
                 <a href="#stack" class="nav-link" data-i18n="nav.stack">Stack</a>
-                <a href="#oferta" class="nav-link" data-i18n="nav.offer"></a>
-                <a href="#projekty" class="nav-link" data-i18n="nav.projects"></a>
-                <a href="#kontakt" class="nav-cta nav-link" data-i18n="nav.contact"></a>
-                <div class="pt-2 flex justify-center" role="group" data-i18n-aria="nav.langGroup">
+                <a href="#oferta" class="nav-link" data-i18n="nav.offer">Oferta</a>
+                <a href="#o-mnie" class="nav-link" data-i18n="nav.about">O nas</a>
+                <a href="projekty.html" class="nav-link" data-i18n="nav.projects">Projekty</a>
+                <a href="#kontakt" class="nav-cta nav-link" data-i18n="nav.contact">Zamów stronę</a>
+                <div class="pt-2 flex justify-center" role="group" aria-label="Język strony" data-i18n-aria="nav.langGroup">
                     <div id="langSwitchMobile" data-lang="pl" class="lang-switch relative inline-flex rounded-lg border border-zinc-700/80 bg-black/30 p-0.5">
                         <span class="lang-switch-pill pointer-events-none absolute rounded-md" aria-hidden="true"></span>
-                        <button type="button" id="langPlMobile" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out text-white">PL</button>
-                        <button type="button" id="langEnMobile" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out text-zinc-400">EN</button>
+                        <button type="button" id="langPlMobile" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out">PL</button>
+                        <button type="button" id="langEnMobile" class="relative z-10 flex-1 min-w-[2.25rem] px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors duration-300 ease-out">EN</button>
                     </div>
                 </div>
             </div>
@@ -62,12 +126,12 @@
 
         <div class="hero-frame">
             <div id="heroParallax" class="hero-copy">
-                <p class="hero-badge" data-i18n="hero.badge"></p>
-                <h1 class="hero-title" data-i18n="hero.h1"></h1>
-                <p class="hero-lead" data-i18n-html="hero.p"></p>
+                <p class="hero-badge" data-i18n="hero.badge">Pierwsza konsultacja jest bezpłatna</p>
+                <h1 class="hero-title" data-i18n="hero.h1">Twoja strona gotowa do 2 tygodni</h1>
+                <p class="hero-lead" data-i18n-html="hero.p">Dla warsztatu, gabinetu, fryzjera czy baru.</p>
                 <div class="hero-actions">
-                    <a href="#kontakt" class="talk-cta" data-i18n="hero.cta"></a>
-                    <a href="#oferta" class="hero-ghost" data-i18n="hero.secondary"></a>
+                    <a href="#kontakt" class="talk-cta" data-i18n="hero.cta">Umów bezpłatną konsultację</a>
+                    <a href="#oferta" class="hero-ghost" data-i18n="hero.secondary">Zobacz ofertę</a>
                 </div>
             </div>
             <svg class="hero-horizon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
@@ -77,27 +141,50 @@
             <div class="hero-stage">
                 <ul class="hero-cards">
                     <li class="hero-card">
-                        <p class="hero-card-title" data-i18n="hero.card1.title"></p>
-                        <p class="hero-card-text" data-i18n="hero.card1.text"></p>
+                        <p class="hero-card-title" data-i18n="hero.card1.title">Rozmowa</p>
+                        <p class="hero-card-text" data-i18n="hero.card1.text">Ustalamy, czym zajmuje się firma i czego potrzebuje strona.</p>
                     </li>
                     <li class="hero-card">
-                        <p class="hero-card-title" data-i18n="hero.card2.title"></p>
-                        <p class="hero-card-text" data-i18n="hero.card2.text"></p>
+                        <p class="hero-card-title" data-i18n="hero.card2.title">Strona</p>
+                        <p class="hero-card-text" data-i18n="hero.card2.text">Pomagamy odnaleźć lokal, godziny otwarcia i kontakt. Tekst przedstawi firmę i usytuuje ją w wyszukiwarkach.</p>
                     </li>
                     <li class="hero-card">
-                        <p class="hero-card-title" data-i18n="hero.card3.title"></p>
-                        <p class="hero-card-text" data-i18n="hero.card3.text"></p>
+                        <p class="hero-card-title" data-i18n="hero.card3.title">Po odbiorze</p>
+                        <p class="hero-card-text" data-i18n="hero.card3.text">Dwie rundy poprawek zawarte są w cenie. Zapewniamy opiekę nad stroną, gdy zmienią się godziny albo cennik.</p>
                     </li>
                 </ul>
             </div>
         </div>
     </header>
 
+    <section id="uslugi" class="site-section">
+        <div class="site-wrap">
+            <div class="section-intro">
+                <h2 class="section-title" data-i18n="services.h2">Czym się zajmujemy</h2>
+                <p data-i18n="services.p">Leaf Webs robi strony internetowe dla warsztatu, gabinetu, fryzjera i baru. Na stronie są telefon, mapa, godziny otwarcia i formularz, żeby klient mógł od razu zadzwonić albo napisać.</p>
+            </div>
+            <ul class="point-grid point-grid-3">
+                <li class="point-card">
+                    <h3 data-i18n="services.a.title">Strona dla lokalu</h3>
+                    <p data-i18n="services.a.text">Wizytówka albo strona firmowa, dopasowana do tego, czym zajmuje się firma.</p>
+                </li>
+                <li class="point-card">
+                    <h3 data-i18n="services.b.title">Treść z rozmowy</h3>
+                    <p data-i18n="services.b.text">Ustalamy ofertę, godziny i kontakt. Tekst przedstawia firmę i pomaga znaleźć ją w Google.</p>
+                </li>
+                <li class="point-card">
+                    <h3 data-i18n="services.c.title">Po odbiorze</h3>
+                    <p data-i18n="services.c.text">Dwie rundy poprawek i hosting są w cenie. Gdy zmienią się godziny albo cennik, strona może zostać pod opieką.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
     <section id="stack" class="site-section ">
         <div class="site-wrap">
             <div class="section-intro mb-10">
                 <h2 class="section-title" data-i18n="stack.h2">Stack technologiczny</h2>
-                <p data-i18n="stack.p">Narzędzia i technologie, z którymi pracuję na co dzień – od frontendu i mobilki po backend, narzędzia i współpracę w zespole.</p>
+                <p data-i18n="stack.p">To, na czym budujemy strony i aplikacje – od interfejsu po bazę i codzienną współpracę.</p>
             </div>
 
             <button type="button" class="stack-toggle" id="stackToggle" aria-expanded="false" aria-controls="techShell">
@@ -107,10 +194,10 @@
 
             <div class="tech-shell is-collapsed" id="techShell">
                 <div class="tech-shell-inner">
-                    <div class="tech-tabs mb-6" role="tablist" data-i18n-aria="stack.tabsAria" aria-label="Kategorie technologii">
+                    <div class="tech-tabs mb-6" role="tablist" aria-label="Kategorie technologii" data-i18n-aria="stack.tabsAria">
                         <button type="button" class="tech-tab" role="tab" id="techTabFrontend" aria-controls="techPanelFrontend" aria-selected="true" data-tech-tab="frontend" data-i18n="stack.tab.frontend">Frontend</button>
                         <button type="button" class="tech-tab" role="tab" id="techTabBackend" aria-controls="techPanelBackend" aria-selected="false" data-tech-tab="backend" data-i18n="stack.tab.backend">Backend</button>
-                        <button type="button" class="tech-tab" role="tab" id="techTabTools" aria-controls="techPanelTools" aria-selected="false" data-tech-tab="tools" data-i18n="stack.tab.tools">Tools</button>
+                        <button type="button" class="tech-tab" role="tab" id="techTabTools" aria-controls="techPanelTools" aria-selected="false" data-tech-tab="tools" data-i18n="stack.tab.tools">Narzędzia</button>
                         <button type="button" class="tech-tab" role="tab" id="techTabCollab" aria-controls="techPanelCollab" aria-selected="false" data-tech-tab="collab" data-i18n="stack.tab.collab">Współpraca</button>
                     </div>
 
@@ -322,176 +409,237 @@
         </div>
     </section>
 
-    <section id="projekty" class="site-section portfolio-with-bench  relative">
-        <div class="portfolio-bench-bg" aria-hidden="true"></div>
-        <div class="relative z-10 site-wrap">
-            <div class="section-intro mb-10">
-                <h2 class="section-title" data-i18n="projects.h2"></h2>
-            </div>
-            <div class="grid gap-6">
-                <article class="group rounded-2xl bg-card/90 backdrop-blur-sm border border-zinc-700/50 p-6 sm:p-8 hover:border-zinc-600 transition-colors">
-                    <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-accent transition-colors" data-i18n="projects.cardTitle"></h3>
-                    <p class="text-zinc-400 leading-relaxed mb-4" data-i18n="projects.cardP1"></p>
-                    <p class="text-zinc-500 text-sm mb-3" data-i18n="projects.cardP2"></p>
-                    <p class="text-zinc-500 text-sm mb-6" data-i18n="projects.note"></p>
-                    <a href="https://github.com/mateusz-sygut/benchy" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent text-white font-medium hover:bg-accent-hover transition-colors">
-                        <span data-i18n="projects.github"></span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                    </a>
-                </article>
-            </div>
-        </div>
-    </section>
-
     <section id="oferta" class="site-section">
         <div class="site-wrap">
             <div class="section-intro">
-                <h2 class="section-title" data-i18n="offer.h2"></h2>
-                <p data-i18n="offer.p"></p>
+                <h2 class="section-title" data-i18n="offer.h2">Oferta</h2>
+                <p data-i18n="offer.p">Dla warsztatu, gabinetu, fryzjera, baru i rzemiosła. Ceny bez VAT. Połowa na start, reszta gdy strona jest gotowa. Dwie rundy poprawek w cenie.</p>
             </div>
             <div class="offer-grid">
                 <article class="offer-card">
-                    <h3 data-i18n="offer.a.title"></h3>
-                    <p class="offer-lead" data-i18n="offer.a.body"></p>
-                    <p class="offer-price"><span data-i18n="offer.a.price"></span><small data-i18n="offer.a.unit"></small></p>
-                    <p class="offer-includes" data-i18n="offer.includes"></p>
+                    <h3 data-i18n="offer.a.title">Wizytówka</h3>
+                    <p class="offer-lead" data-i18n="offer.a.body">Krótka strona dla lokalu, który chce być łatwy do znalezienia.</p>
+                    <p class="offer-price"><span data-i18n="offer.a.price">2 199 zł</span><small data-i18n="offer.a.unit">jednorazowo</small></p>
+                    <p class="offer-includes" data-i18n="offer.includes">W cenie</p>
                     <ul class="offer-list">
-                        <li data-i18n="offer.a.f1"></li>
-                        <li data-i18n="offer.a.f2"></li>
-                        <li data-i18n="offer.a.f3"></li>
-                        <li data-i18n="offer.a.f4"></li>
+                        <li data-i18n="offer.a.f1">Od jednej do czterech podstron</li>
+                        <li data-i18n="offer.a.f2">Formularz, mapa i kontakt</li>
+                        <li data-i18n="offer.a.f3">Hosting w cenie</li>
+                        <li data-i18n="offer.a.f4">Dwie rundy poprawek</li>
                     </ul>
-                    <a href="#kontakt" class="offer-btn" data-i18n="offer.cta"></a>
+                    <a href="#kontakt" class="offer-btn" data-i18n="offer.cta">Wybierz</a>
                 </article>
                 <article class="offer-card offer-card-featured">
-                    <h3 data-i18n="offer.b.title"></h3>
-                    <p class="offer-lead" data-i18n="offer.b.body"></p>
-                    <p class="offer-price"><span data-i18n="offer.b.price"></span><small data-i18n="offer.b.unit"></small></p>
-                    <p class="offer-includes" data-i18n="offer.includes"></p>
+                    <h3 data-i18n="offer.b.title">Strona firmowa</h3>
+                    <p class="offer-lead" data-i18n="offer.b.body">Więcej miejsca na ofertę, ludzi i treści, które sam poprawisz.</p>
+                    <p class="offer-price"><span data-i18n="offer.b.price">4 499 zł</span><small data-i18n="offer.b.unit">jednorazowo</small></p>
+                    <p class="offer-includes" data-i18n="offer.includes">W cenie</p>
                     <ul class="offer-list">
-                        <li data-i18n="offer.b.f1"></li>
-                        <li data-i18n="offer.b.f2"></li>
-                        <li data-i18n="offer.b.f3"></li>
-                        <li data-i18n="offer.b.f4"></li>
-                        <li data-i18n="offer.b.f5"></li>
+                        <li data-i18n="offer.b.f1">Do ośmiu podstron</li>
+                        <li data-i18n="offer.b.f2">Panel do samodzielnej edycji</li>
+                        <li data-i18n="offer.b.f3">Formularz, mapa i kontakt</li>
+                        <li data-i18n="offer.b.f4">Podstawy pod Google</li>
+                        <li data-i18n="offer.b.f5">Dwie rundy poprawek</li>
                     </ul>
-                    <a href="#kontakt" class="offer-btn" data-i18n="offer.cta"></a>
+                    <a href="#kontakt" class="offer-btn" data-i18n="offer.cta">Wybierz</a>
                 </article>
                 <article class="offer-card">
-                    <h3 data-i18n="offer.c.title"></h3>
-                    <p class="offer-lead" data-i18n="offer.c.body"></p>
-                    <p class="offer-price"><span data-i18n="offer.c.price"></span><small data-i18n="offer.c.unit"></small></p>
-                    <p class="offer-includes" data-i18n="offer.includes"></p>
+                    <h3 data-i18n="offer.c.title">Opieka</h3>
+                    <p class="offer-lead" data-i18n="offer.c.body">Po odbiorze strony, żeby została aktualna.</p>
+                    <p class="offer-price"><span data-i18n="offer.c.price">199 zł</span><small data-i18n="offer.c.unit">/ miesiąc</small></p>
+                    <p class="offer-includes" data-i18n="offer.includes">W cenie</p>
                     <ul class="offer-list">
-                        <li data-i18n="offer.c.f1"></li>
-                        <li data-i18n="offer.c.f2"></li>
-                        <li data-i18n="offer.c.f3"></li>
-                        <li data-i18n="offer.c.f4"></li>
+                        <li data-i18n="offer.c.f1">Drobne poprawki w treści</li>
+                        <li data-i18n="offer.c.f2">Kopia zapasowa</li>
+                        <li data-i18n="offer.c.f3">Weryfikacja dostępności i poprawności działania</li>
+                        <li data-i18n="offer.c.f4">Godzina pracy w miesiącu</li>
                     </ul>
-                    <a href="#kontakt" class="offer-btn" data-i18n="offer.cta"></a>
+                    <a href="#kontakt" class="offer-btn" data-i18n="offer.cta">Wybierz</a>
                 </article>
             </div>
-            <p class="offer-note" data-i18n="offer.mobile"></p>
+            <p class="offer-note" data-i18n="offer.mobile">Aplikację na telefon robimy na zamówienie, od 8 000 zł. Prosty zakres, jedna platforma.</p>
         </div>
     </section>
 
-    <section id="kontakt" class="site-section">
+    <section id="dlaczego" class="site-section">
         <div class="site-wrap">
             <div class="section-intro">
-                <h2 class="section-title" data-i18n="contact.h2"></h2>
-                <p data-i18n="contact.lead"></p>
+                <h2 class="section-title" data-i18n="why.h2">Dlaczego warto z nami współpracować</h2>
+                <p data-i18n="why.p">Od pierwszej rozmowy piszesz do osób, które robią stronę. Zakres i cenę znasz przed startem.</p>
             </div>
-            <div class="contact-board">
-            <div class="contact-people">
-                <article class="contact-person">
-                    <p class="contact-person-role" data-i18n="about.szymon.role"></p>
-                    <h3 class="contact-person-name">Szymon Nowak</h3>
-                    <button type="button" class="contact-row" data-copy="szymonleafwebs@gmail.com" data-i18n-aria="contact.copySzymonMail">
-                        <span class="contact-card-icon contact-card-icon-mail" aria-hidden="true"></span>
-                        <span class="contact-card-text">
-                            <span class="contact-card-k" data-i18n="contact.mailK"></span>
-                            <span class="contact-card-v">szymonleafwebs<wbr>@gmail.com</span>
-                        </span>
-                    </button>
-                    <button type="button" class="contact-row" data-copy="+48 500 129 616" data-i18n-aria="contact.copySzymonPhone">
-                        <span class="contact-card-icon contact-card-icon-phone" aria-hidden="true"></span>
-                        <span class="contact-card-text">
-                            <span class="contact-card-k" data-i18n="contact.phoneK"></span>
-                            <span class="contact-card-v">+48 500 129 616</span>
-                        </span>
-                    </button>
-                </article>
-                <article class="contact-person">
-                    <p class="contact-person-role" data-i18n="about.mateusz.role"></p>
-                    <h3 class="contact-person-name">Mateusz Sygut</h3>
-                    <button type="button" class="contact-row" data-copy="mateuszleafwebs@gmail.com" data-i18n-aria="contact.copyMateuszMail">
-                        <span class="contact-card-icon contact-card-icon-mail" aria-hidden="true"></span>
-                        <span class="contact-card-text">
-                            <span class="contact-card-k" data-i18n="contact.mailK"></span>
-                            <span class="contact-card-v">mateuszleafwebs<wbr>@gmail.com</span>
-                        </span>
-                    </button>
-                    <button type="button" class="contact-row" data-copy="+48 692 486 005" data-i18n-aria="contact.copyMateuszPhone">
-                        <span class="contact-card-icon contact-card-icon-phone" aria-hidden="true"></span>
-                        <span class="contact-card-text">
-                            <span class="contact-card-k" data-i18n="contact.phoneK"></span>
-                            <span class="contact-card-v">+48 692 486 005</span>
-                        </span>
-                    </button>
-                </article>
-            </div>
-            <form id="contactForm" class="contact-form space-y-5">
-                <div class="grid gap-5 sm:grid-cols-2">
-                    <div>
-                        <label for="name" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.nameLabel"></label>
-                        <input type="text" id="name" name="name" maxlength="120" placeholder="" data-i18n-placeholder="contact.namePh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-                    </div>
-                    <div>
-                        <label for="email" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.emailLabel"></label>
-                        <input type="email" id="email" name="email" maxlength="200" placeholder="" data-i18n-placeholder="contact.emailPh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-                    </div>
-                </div>
-                <div>
-                    <label for="temat" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.subjectLabel"></label>
-                    <input type="text" id="temat" name="temat" maxlength="160" placeholder="" data-i18n-placeholder="contact.subjectPh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
-                </div>
-                <div>
-                    <label for="tresc" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.bodyLabel"></label>
-                    <textarea id="tresc" name="tresc" rows="5" placeholder="" data-i18n-placeholder="contact.bodyPh" maxlength="500" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow resize-none"></textarea>
-                    <p class="mt-2 text-sm text-zinc-500"><span id="charCount">0/500</span></p>
-                </div>
-                <div id="formMessage"></div>
-                <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent text-white font-semibold hover:bg-accent-hover transition-colors" data-i18n="contact.submit"></button>
-                <p class="contact-privacy" data-i18n="contact.privacy"></p>
-            </form>
-            </div>
+            <ul class="point-grid point-grid-4">
+                <li class="point-card">
+                    <h3 data-i18n="why.a.title">Bezpłatna konsultacja</h3>
+                    <p data-i18n="why.a.text">Pierwsza rozmowa nic nie kosztuje. Ustalamy, który pakiet pasuje.</p>
+                </li>
+                <li class="point-card">
+                    <h3 data-i18n="why.b.title">Do 2 tygodni</h3>
+                    <p data-i18n="why.b.text">Strona jest gotowa do 2 tygodni od startu prac.</p>
+                </li>
+                <li class="point-card">
+                    <h3 data-i18n="why.c.title">Dwie osoby</h3>
+                    <p data-i18n="why.c.text">Szymon prowadzi kontakt i treść. Mateusz projektuje i buduje stronę.</p>
+                </li>
+                <li class="point-card">
+                    <h3 data-i18n="why.d.title">Po odbiorze</h3>
+                    <p data-i18n="why.d.text">W cenie są dwie rundy poprawek i hosting. Opieka zostaje na później, gdy strona ma zostać aktualna.</p>
+                </li>
+            </ul>
         </div>
     </section>
 
     <section id="o-mnie" class="site-section">
         <div class="site-wrap">
             <div class="section-intro">
-                <h2 class="section-title" data-i18n="about.h2"></h2>
-                <p data-i18n="about.p1"></p>
+                <h2 class="section-title" data-i18n="about.h2">Poznaj nas</h2>
+                <p data-i18n="about.p1">Napisz lub zadzwoń bezpośrednio do nas, do osób odpowiedzialnych za całokształt Twojej strony.</p>
             </div>
-            <div class="team-grid">
-                <article class="team-card">
-                    <span class="team-avatar" aria-hidden="true"></span>
-                    <p class="team-role" data-i18n="about.mateusz.role"></p>
-                    <h3 class="team-name">Mateusz<span>Sygut</span></h3>
+            <div class="contact-board">
+            <div class="contact-people">
+                <article class="contact-person">
+                    <p class="contact-person-role" data-i18n="about.szymon.role">Kontakt i treść</p>
+                    <h3 class="contact-person-name">Szymon Nowak</h3>
+                    <button type="button" class="contact-row" data-copy="szymonleafwebs@gmail.com" aria-label="Skopiuj email Szymona" data-i18n-aria="contact.copySzymonMail">
+                        <span class="contact-card-icon contact-card-icon-mail" aria-hidden="true"></span>
+                        <span class="contact-card-text">
+                            <span class="contact-card-k" data-i18n="contact.mailK">Email</span>
+                            <span class="contact-card-v">szymonleafwebs<wbr>@gmail.com</span>
+                        </span>
+                    </button>
+                    <button type="button" class="contact-row" data-copy="+48 500 129 616" aria-label="Skopiuj telefon Szymona" data-i18n-aria="contact.copySzymonPhone">
+                        <span class="contact-card-icon contact-card-icon-phone" aria-hidden="true"></span>
+                        <span class="contact-card-text">
+                            <span class="contact-card-k" data-i18n="contact.phoneK">Telefon</span>
+                            <span class="contact-card-v">+48 500 129 616</span>
+                        </span>
+                    </button>
                 </article>
-                <article class="team-card">
-                    <span class="team-avatar" aria-hidden="true"></span>
-                    <p class="team-role" data-i18n="about.szymon.role"></p>
-                    <h3 class="team-name">Szymon<span>Nowak</span></h3>
+                <article class="contact-person">
+                    <p class="contact-person-role" data-i18n="about.mateusz.role">Projekt i budowa</p>
+                    <h3 class="contact-person-name">Mateusz Sygut</h3>
+                    <button type="button" class="contact-row" data-copy="mateuszleafwebs@gmail.com" aria-label="Skopiuj email Mateusza" data-i18n-aria="contact.copyMateuszMail">
+                        <span class="contact-card-icon contact-card-icon-mail" aria-hidden="true"></span>
+                        <span class="contact-card-text">
+                            <span class="contact-card-k" data-i18n="contact.mailK">Email</span>
+                            <span class="contact-card-v">mateuszleafwebs<wbr>@gmail.com</span>
+                        </span>
+                    </button>
+                    <button type="button" class="contact-row" data-copy="+48 692 486 005" aria-label="Skopiuj telefon Mateusza" data-i18n-aria="contact.copyMateuszPhone">
+                        <span class="contact-card-icon contact-card-icon-phone" aria-hidden="true"></span>
+                        <span class="contact-card-text">
+                            <span class="contact-card-k" data-i18n="contact.phoneK">Telefon</span>
+                            <span class="contact-card-v">+48 692 486 005</span>
+                        </span>
+                    </button>
                 </article>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontakt" class="site-section">
+        <div class="site-wrap">
+            <div class="section-intro">
+                <h2 class="section-title" data-i18n="contact.h2">Porozmawiajmy</h2>
+                <p data-i18n="contact.lead">Napisz, czym zajmuje się firma. Odezwiemy się i ustalimy, który pakiet będzie odpowiedni.</p>
+            </div>
+            <div class="contact-board">
+            <form id="contactForm" class="contact-form space-y-5">
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.nameLabel">Imię i nazwisko</label>
+                        <input type="text" id="name" name="name" maxlength="120" placeholder="Wpisz swoje imię i nazwisko" data-i18n-placeholder="contact.namePh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.emailLabel">Adres email</label>
+                        <input type="email" id="email" name="email" maxlength="200" placeholder="Wpisz swój adres email" data-i18n-placeholder="contact.emailPh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                    </div>
+                </div>
+                <div>
+                    <label for="temat" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.subjectLabel">Temat</label>
+                    <input type="text" id="temat" name="temat" maxlength="160" placeholder="Wpisz temat wiadomości" data-i18n-placeholder="contact.subjectPh" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow">
+                </div>
+                <div>
+                    <label for="tresc" class="block text-sm font-medium text-zinc-300 mb-2" data-i18n="contact.bodyLabel">Treść wiadomości</label>
+                    <textarea id="tresc" name="tresc" rows="5" placeholder="Wpisz treść wiadomości" data-i18n-placeholder="contact.bodyPh" maxlength="500" required class="input-field w-full px-4 py-3 rounded-xl bg-card border border-zinc-700 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-shadow resize-none"></textarea>
+                    <p class="mt-2 text-sm text-zinc-500"><span id="charCount">0/500</span></p>
+                </div>
+                <label class="contact-consent" for="zgoda">
+                    <input type="checkbox" id="zgoda" name="zgoda" required>
+                    <span data-i18n="contact.consent">Wyrażam zgodę na przetwarzanie moich danych osobowych w celu obsługi zapytania.</span>
+                </label>
+                <!-- Placeholder until Cloudflare Turnstile is connected to a domain. -->
+                <div class="cf-placeholder" id="captchaBox" data-state="verifying" role="status" aria-live="polite">
+                    <div class="cf-placeholder-main">
+                        <span class="cf-placeholder-spinner" aria-hidden="true"></span>
+                        <span class="cf-placeholder-check" aria-hidden="true">
+                            <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+                                <circle cx="10" cy="10" r="9" fill="#1a7f37"></circle>
+                                <path d="M6 10.2 8.6 12.8 14.2 7.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </span>
+                        <span class="cf-placeholder-label" id="captchaLabel" data-i18n="contact.captcha">Weryfikowanie...</span>
+                    </div>
+                    <div class="cf-placeholder-brand">
+                        <svg class="cf-placeholder-logo" viewBox="0 0 64 28" width="58" height="24" aria-hidden="true">
+                            <path fill="#f38020" d="M18.8 23.2h29.4c5.2 0 9.4-3.8 9.4-8.6 0-4.5-3.6-8.2-8.3-8.6C47.8 2.6 43.4 0 38.4 0c-6.2 0-11.4 4.1-12.8 9.7A8.7 8.7 0 0 0 18.8 23.2z"></path>
+                            <path fill="#faae40" d="M46.2 23.2h11.2c3.5 0 6.3-2.5 6.3-5.7 0-3-2.4-5.5-5.5-5.8A7.4 7.4 0 0 0 51.4 7c-.4 0-.8 0-1.2.1 1.3 1.6 2.1 3.6 2.1 5.8 0 4.4-3.3 8.1-7.6 8.8.5.9 1.1 1.5 1.5 1.5z"></path>
+                        </svg>
+                        <span class="cf-placeholder-name">CLOUDFLARE</span>
+                        <span class="cf-placeholder-links">
+                            <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" data-i18n="contact.captchaPrivacy">Prywatność</a>
+                            <span aria-hidden="true">·</span>
+                            <a href="https://www.cloudflare.com/products/turnstile/" target="_blank" rel="noopener noreferrer" data-i18n="contact.captchaHelp">Pomoc</a>
+                        </span>
+                    </div>
+                </div>
+                <div id="formMessage"></div>
+                <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent text-on-accent font-semibold hover:bg-accent-hover transition-colors" data-i18n="contact.submit">Wyślij wiadomość</button>
+            </form>
             </div>
         </div>
     </section>
 
     <footer class="site-footer">
-        <span class="brand brand-sm"><span class="nav-leaf" aria-hidden="true"></span> Leaf Webs</span>
-        <span>© <script>document.write(new Date().getFullYear());</script></span>
+        <div class="site-wrap footer-grid">
+            <div class="footer-brand">
+                <a href="#home" class="brand brand-sm">
+                    <span class="nav-leaf" aria-hidden="true"></span>
+                    <span>Leaf Webs</span>
+                </a>
+                <p data-i18n="footer.blurb">Strony dla warsztatu, gabinetu, fryzjera i baru. Gotowe do 2 tygodni.</p>
+            </div>
+            <div class="footer-col">
+                <p class="footer-heading" data-i18n="footer.services">Usługi</p>
+                <a href="#oferta" data-i18n="offer.a.title">Wizytówka</a>
+                <a href="#oferta" data-i18n="offer.b.title">Strona firmowa</a>
+                <a href="#oferta" data-i18n="offer.c.title">Opieka</a>
+                <a href="#oferta" data-i18n="footer.app">Aplikacja na telefon</a>
+            </div>
+            <div class="footer-col">
+                <p class="footer-heading" data-i18n="footer.contact">Kontakt</p>
+                <p class="footer-person">Szymon Nowak</p>
+                <button type="button" class="footer-copy" data-copy="szymonleafwebs@gmail.com" aria-label="Skopiuj email Szymona" data-i18n-aria="contact.copySzymonMail">szymonleafwebs@gmail.com</button>
+                <button type="button" class="footer-copy" data-copy="+48 500 129 616" aria-label="Skopiuj telefon Szymona" data-i18n-aria="contact.copySzymonPhone">+48 500 129 616</button>
+                <p class="footer-person">Mateusz Sygut</p>
+                <button type="button" class="footer-copy" data-copy="mateuszleafwebs@gmail.com" aria-label="Skopiuj email Mateusza" data-i18n-aria="contact.copyMateuszMail">mateuszleafwebs@gmail.com</button>
+                <button type="button" class="footer-copy" data-copy="+48 692 486 005" aria-label="Skopiuj telefon Mateusza" data-i18n-aria="contact.copyMateuszPhone">+48 692 486 005</button>
+            </div>
+            <div class="footer-col">
+                <p class="footer-heading" data-i18n="footer.links">Przydatne linki</p>
+                <a href="#uslugi" data-i18n="footer.servicesAbout">Czym się zajmujemy</a>
+                <a href="#oferta" data-i18n="nav.offer">Oferta</a>
+                <a href="#dlaczego" data-i18n="footer.why">Dlaczego warto</a>
+                <a href="projekty.html" data-i18n="nav.projects">Projekty</a>
+                <a href="#kontakt" data-i18n="footer.contact">Kontakt</a>
+                <a href="polityka-prywatnosci.html" data-i18n="footer.privacy">Polityka prywatności</a>
+                <a href="cookies.html" data-i18n="footer.cookies">Pliki cookie</a>
+            </div>
+        </div>
+        <div class="site-wrap footer-bottom">
+            <span>© <script>document.write(new Date().getFullYear());</script> Leaf Webs</span>
+            <span data-i18n="footer.rights">Wszelkie prawa zastrzeżone</span>
+        </div>
     </footer>
 
     <script>
@@ -501,7 +649,7 @@
 
     <p id="copyToast" class="copy-toast" role="status" aria-live="polite"></p>
 
-    <script src="js/locale.js?v=12"></script>
-    <script src="js/app.js?v=5"></script>
+    <script src="js/locale.js?v=19"></script>
+    <script src="js/app.js?v=16"></script>
 </body>
 </html>

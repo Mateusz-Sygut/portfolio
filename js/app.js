@@ -15,6 +15,11 @@ const setFormMessage = (el, type, content, asHtml = false) => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    if (location.hash === '#projekty' && !document.getElementById('projekty')) {
+        location.replace('projekty.html');
+        return;
+    }
+
     const navToggle = document.getElementById('navToggle');
     const navMenuMobile = document.getElementById('navMenuMobile');
     if (navToggle && navMenuMobile) {
@@ -66,6 +71,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    const clearLangBtn = document.getElementById('clearLangPref');
+    const cookieStatus = document.getElementById('cookieStatus');
+    clearLangBtn?.addEventListener('click', () => {
+        localStorage.removeItem('leafLang');
+        window.LEAF_I18N?.setLang?.('pl');
+        if (cookieStatus) cookieStatus.textContent = leafT('cookies.cleared');
+    });
+
     document.querySelectorAll('.offer-btn').forEach((button) => {
         button.addEventListener('click', () => {
             const title = button.closest('.offer-card')?.querySelector('h3')?.textContent?.trim();
@@ -75,26 +88,100 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    const sections = document.querySelectorAll('header[id], section[id]');
+    const sections = [...document.querySelectorAll('header[id], section[id]')];
     const navLinks = document.querySelectorAll('.nav-link');
+    const page = document.body.dataset.page || 'home';
+    let pinnedHref = null;
+    let pinTimer = null;
 
-    const navOffset = () => {
-        const raw = getComputedStyle(document.documentElement).scrollPaddingTop;
-        const value = parseFloat(raw);
-        if (!Number.isFinite(value)) return 140;
-        return (raw.endsWith('rem') ? value * 16 : value) + 32;
+    const hrefKey = (href) => {
+        if (!href) return '';
+        if (href === 'index.html' || href === './' || href === '/') return '#home';
+        const hashAt = href.indexOf('#');
+        if (hashAt >= 0) return href.slice(hashAt);
+        return href;
+    };
+
+    const setActiveHref = (key) => {
+        navLinks.forEach((link) => {
+            link.classList.toggle('active', hrefKey(link.getAttribute('href')) === key);
+        });
+    };
+
+    const spyMarker = () => {
+        const nav = document.querySelector('.site-nav-inner');
+        const navBottom = nav ? nav.getBoundingClientRect().bottom : 72;
+        return navBottom + Math.min(120, Math.round(window.innerHeight * 0.16));
+    };
+
+    const currentSectionId = () => {
+        if (!sections.length) return null;
+        const nav = document.querySelector('.site-nav-inner');
+        const viewTop = nav ? nav.getBoundingClientRect().bottom : 72;
+        const viewBottom = window.innerHeight;
+        const marker = spyMarker();
+        let current = sections[0].id;
+        let bestVisible = -1;
+        let docked = null;
+        for (const section of sections) {
+            const rect = section.getBoundingClientRect();
+            const visible = Math.max(0, Math.min(rect.bottom, viewBottom) - Math.max(rect.top, viewTop));
+            if (visible > bestVisible) {
+                bestVisible = visible;
+                current = section.id;
+            }
+            if (rect.top >= viewTop - 16 && rect.top <= marker) docked = section.id;
+        }
+        if (docked) current = docked;
+        const scrolledToEnd =
+            window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+        if (scrolledToEnd) current = sections[sections.length - 1].id;
+        return current;
+    };
+
+    const navHrefForSection = (id) => {
+        if (id === 'uslugi') return '#home';
+        if (id === 'dlaczego') return '#oferta';
+        return id ? `#${id}` : '#home';
     };
 
     const highlightActiveSection = () => {
-        const y = window.scrollY;
-        const line = y + navOffset();
-        let current = sections[0]?.id ?? null;
-        for (const section of sections) {
-            if (section.offsetTop <= line) current = section.id;
+        if (page === 'projects') {
+            setActiveHref('projekty.html');
+            return;
         }
-        navLinks.forEach((link) => {
-            link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-        });
+        if (page !== 'home') {
+            setActiveHref('');
+            return;
+        }
+        const current = currentSectionId();
+        const currentNav = navHrefForSection(current);
+        if (pinnedHref) {
+            const pinnedId = pinnedHref.startsWith('#') ? pinnedHref.slice(1) : '';
+            if (pinnedId && (current === pinnedId || currentNav === pinnedHref)) {
+                pinnedHref = null;
+                clearTimeout(pinTimer);
+                pinTimer = null;
+            } else {
+                setActiveHref(pinnedHref.startsWith('#') ? navHrefForSection(pinnedHref.slice(1)) : pinnedHref);
+                return;
+            }
+        }
+        setActiveHref(currentNav);
+    };
+
+    const clearPin = () => {
+        pinnedHref = null;
+        clearTimeout(pinTimer);
+        pinTimer = null;
+        highlightActiveSection();
+    };
+
+    const pinHref = (href) => {
+        pinnedHref = hrefKey(href);
+        setActiveHref(pinnedHref);
+        clearTimeout(pinTimer);
+        pinTimer = setTimeout(clearPin, 3200);
     };
 
     const revealSections = () => {
@@ -127,14 +214,31 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!target) return;
             e.preventDefault();
             link.blur();
+            pinHref(href);
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             history.pushState?.(null, '', href);
-            highlightActiveSection();
         });
     });
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('scrollend', highlightActiveSection);
+    window.addEventListener('scrollend', () => {
+        if (!pinnedHref) {
+            highlightActiveSection();
+            return;
+        }
+        const target = document.getElementById(pinnedHref.slice(1));
+        if (!target || target.getBoundingClientRect().top <= spyMarker() + 24) {
+            clearPin();
+        }
+    });
+    window.addEventListener('resize', highlightActiveSection);
+    window.addEventListener('wheel', () => {
+        if (pinnedHref) clearPin();
+    }, { passive: true });
+    window.addEventListener('touchmove', () => {
+        if (pinnedHref) clearPin();
+    }, { passive: true });
+    if (page === 'home' && location.hash.length > 1) pinHref(location.hash);
     highlightActiveSection();
     revealSections();
 
@@ -243,6 +347,33 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const consent = document.getElementById('zgoda');
+    const captchaBox = document.getElementById('captchaBox');
+    const captchaLabel = document.getElementById('captchaLabel');
+    let captchaOk = false;
+    let captchaTimer = null;
+
+    const setCaptcha = (ok) => {
+        captchaOk = ok;
+        if (!captchaBox || !captchaLabel) return;
+        captchaBox.dataset.state = ok ? 'ok' : 'verifying';
+        captchaLabel.dataset.i18n = ok ? 'contact.captchaOk' : 'contact.captcha';
+        captchaLabel.textContent = leafT(captchaLabel.dataset.i18n);
+    };
+
+    const startCaptcha = () => {
+        window.clearTimeout(captchaTimer);
+        setCaptcha(false);
+        const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 1600;
+        captchaTimer = window.setTimeout(() => setCaptcha(true), delay);
+    };
+
+    if (captchaBox) startCaptcha();
+    document.getElementById('langPl')?.addEventListener('click', () => setCaptcha(captchaOk));
+    document.getElementById('langEn')?.addEventListener('click', () => setCaptcha(captchaOk));
+    document.getElementById('langPlMobile')?.addEventListener('click', () => setCaptcha(captchaOk));
+    document.getElementById('langEnMobile')?.addEventListener('click', () => setCaptcha(captchaOk));
+
     if (form && formMessage) {
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -256,6 +387,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!email) errors.push(leafT('form.err.email'));
             else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push(leafT('form.err.emailInvalid'));
             if (!message) errors.push(leafT('form.err.body'));
+            if (!consent?.checked) errors.push(leafT('form.err.consent'));
+            if (!captchaOk) errors.push(leafT('form.err.captcha'));
 
             if (errors.length) {
                 setFormMessage(
@@ -301,6 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 } else {
                     setFormMessage(formMessage, 'alert-success', leafT('form.msg.ok'));
                     form.reset();
+                    startCaptcha();
                     if (charCount) {
                         charCount.textContent = '0/500';
                         charCount.classList.remove('over-limit');

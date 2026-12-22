@@ -55,7 +55,7 @@ Laptop w sekcji kontaktu ładuje się jako moduł ES, więc podgląd przez serwe
 
 W `index.html` ustaw `window.SUPABASE_URL` i `window.SUPABASE_ANON_KEY`.
 
-Tabela `contact_messages` ma kolumny `name`, `email`, `subject` i `message`. Klucz w stronie służy tylko do wysłania wiadomości. Odczyt odcina skrypt `supabase/contact_messages.sql`: wklej go raz w SQL Editor. Klucz `service_role` zostaje poza stroną. Wiadomości czytacie w panelu Supabase.
+Tabela `contact_messages` ma kolumny `name`, `email`, `subject` i `message`. Klucz w stronie służy tylko do wysłania wiadomości. Odczyt jest odcięty w Supabase: anonim może dopisać wiersz, nie może go czytać. Klucz `service_role` zostaje poza stroną. Wiadomości czytacie w panelu Supabase.
 
 ## Struktura
 
